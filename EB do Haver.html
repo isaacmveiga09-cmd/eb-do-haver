@@ -1,0 +1,450 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>EB do Haver</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: cabeçalho fixo, uma vista por vez, barra de abas embaixo (como o modelo). Cantos chanfrados nos cartões. */
+:root {
+  --bg: #eef2ed;
+  --surface: #ffffff;
+  --surface2: #e4eae3;
+  --line: #cdd6cb;
+  --fg: #111a12;
+  --muted: #566357;
+  --accent: #1d6a2a;
+  --accent-ink: #ffffff;
+  --accent-text: #1d6a2a;
+  --display: "Chakra Petch", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --c-fund: #7a6420;
+  --c-adm: #55606c;
+  --c-mar: #2b45b8;
+  --c-gov: #17709f;
+  --c-alto: #b3261e;
+  --c-elite: #1f6e4f;
+  --c-gen: #856c00;
+  --c-ofi: #b05508;
+  --c-sub: #7236a6;
+  --c-esp: #2a7f35;
+  --c-grad: #36703a;
+  --c-praca: #476d4a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0d0b;
+    --surface: #121813;
+    --surface2: #19211a;
+    --line: #253127;
+    --line: #253127;
+    --fg: #e8eee7;
+    --muted: #8f9c90;
+    --accent: #1f7a2c;
+    --accent-text: #62c971;
+    --c-fund: #e8d9a8;
+    --c-adm: #aab5c1;
+    --c-mar: #8aa1ff;
+    --c-gov: #55b6f2;
+    --c-alto: #ff7569;
+    --c-elite: #72cfa6;
+    --c-gen: #f2d233;
+    --c-ofi: #f29a40;
+    --c-sub: #bd8ff2;
+    --c-esp: #6fd27c;
+    --c-grad: #62b36d;
+    --c-praca: #93bd96;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0d0b;
+  --surface: #121813;
+  --surface2: #19211a;
+  --line: #253127;
+  --fg: #e8eee7;
+  --muted: #8f9c90;
+  --accent: #1f7a2c;
+  --accent-text: #62c971;
+  --c-fund: #e8d9a8;
+  --c-adm: #aab5c1;
+  --c-mar: #8aa1ff;
+  --c-gov: #55b6f2;
+  --c-alto: #ff7569;
+  --c-elite: #72cfa6;
+  --c-gen: #f2d233;
+  --c-ofi: #f29a40;
+  --c-sub: #bd8ff2;
+  --c-esp: #6fd27c;
+  --c-grad: #62b36d;
+  --c-praca: #93bd96;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+
+/* header */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--bg);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--line);
+}
+.top-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; letter-spacing: .08em; font-size: 1.05rem; text-decoration: none; color: var(--fg); }
+.brand svg { width: 30px; height: 30px; flex: none; color: var(--accent-text); }
+.btn {
+  font-family: var(--display); font-weight: 600; font-size: .95rem; letter-spacing: .04em;
+  background: var(--accent); color: var(--accent-ink); border: 0; padding: 11px 18px; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.btn:hover { filter: brightness(1.12); }
+.btn.ghost { background: var(--surface2); color: var(--fg); }
+.btn:focus-visible, .tab:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* type */
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.1; }
+.eyebrow { font-family: var(--display); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.page-title { font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.lead { color: var(--muted); max-width: 52ch; margin: 0; }
+.rule { height: 3px; background: linear-gradient(90deg, var(--accent) 0 22%, var(--line) 22% 100%); margin-block: 18px 22px; }
+.view { padding-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+
+/* cards */
+.card {
+  background: var(--surface);
+  padding: 20px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+.card h2 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.card p { margin: 0; color: var(--muted); }
+
+/* hero */
+.hero { padding-top: 34px; display: flex; flex-direction: column; gap: 12px; }
+.hero h1 { font-size: clamp(2.6rem, 13vw, 4.4rem); font-weight: 700; letter-spacing: .03em; line-height: .95; }
+.hero .motto { font-family: var(--display); font-size: 1.15rem; color: var(--accent-text); letter-spacing: .06em; }
+
+/* login */
+.login { display: flex; flex-direction: column; gap: 14px; }
+.login-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.login-btns .btn { padding: 14px 18px; text-align: left; }
+.note { font-size: .95rem; color: var(--fg); background: var(--surface2); padding: 12px 14px; margin: 0; }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--fg); background: var(--surface); padding: 18px 20px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+.tile:hover { background: var(--surface2); }
+.tile b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .05em; }
+.tile span { color: var(--muted); font-size: .95rem; }
+
+/* sample profile */
+.sample-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.tag-ex { font-family: var(--display); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); padding: 2px 8px; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px; margin: 0; }
+.kv dt { font-size: .85rem; color: var(--muted); }
+.kv dd { margin: 2px 0 0; font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.free { color: var(--accent-text); }
+
+/* ranks */
+.search { width: 100%; background: var(--surface); color: var(--fg); border: 1px solid var(--line); padding: 14px 16px; font: inherit; }
+.search::placeholder { color: var(--muted); }
+.group { display: flex; flex-direction: column; gap: 10px; }
+.group h2 { font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.group h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.ranks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.rank { display: flex; align-items: center; gap: 12px; background: var(--surface); padding: 12px 14px; min-width: 0; }
+.sig {
+  flex: none; min-width: 62px; text-align: center; font-family: var(--display); font-weight: 700; font-size: .85rem; letter-spacing: .04em;
+  padding: 5px 8px; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+.rank span.n { min-width: 0; overflow-wrap: anywhere; }
+.empty { color: var(--muted); padding: 24px 0; text-align: center; }
+
+/* divisions */
+.divs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.div-card { display: flex; flex-direction: column; gap: 10px; }
+.div-card .sig { align-self: flex-start; --c: var(--accent-text); }
+.div-card h3 { font-size: 1.3rem; text-transform: uppercase; letter-spacing: .03em; }
+.div-card .full { color: var(--muted); font-size: .95rem; margin-top: -4px; }
+
+/* CDP */
+.rules { list-style: none; margin: 0; padding: 0; }
+.rules li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.rules li:first-child { border-top: 0; padding-top: 0; }
+.rules .k { color: var(--muted); }
+.rules .v { font-family: var(--display); font-weight: 600; }
+.trains { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.train { background: var(--surface2); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.train b { font-family: var(--display); letter-spacing: .06em; font-size: 1.05rem; }
+.train .path { color: var(--muted); font-size: .95rem; }
+
+.foot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+/* bottom tabs */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+}
+.tabs-in { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-current="page"] { color: var(--accent-text); }
+@media (prefers-reduced-motion: no-preference) { .tile, .btn { transition: background .15s, filter .15s; } }
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio" aria-label="EB do Haver, início">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 2.5 28 7v8.5c0 7-5 12-12 14-7-2-12-7-12-14V7z"/><path d="m16 9.5 2 4.3 4.7.6-3.4 3.2.9 4.6L16 20l-4.2 2.2.9-4.6-3.4-3.2 4.7-.6z" fill="currentColor" stroke="none"/></svg>
+      EB DO HAVER
+    </a>
+    <button class="btn" id="go-login" type="button">Entrar</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="view" id="v-inicio">
+    <div class="hero">
+      <span class="eyebrow">Exército Brasileiro no Roblox</span>
+      <h1>EB DO<br>HAVER</h1>
+      <div class="motto">Braço forte, mão amiga.</div>
+      <p class="lead">Consulte a hierarquia e as divisões, entenda o CDP e acompanhe sua patente no grupo.</p>
+    </div>
+
+    <div class="card login" id="login">
+      <div>
+        <h2>Entrar no portal</h2>
+        <p>Conecte sua conta. Sem email e sem senha.</p>
+      </div>
+      <div class="login-btns">
+        <button class="btn" type="button" data-provider="Discord">Entrar com Discord</button>
+        <button class="btn ghost" type="button" data-provider="Roblox">Entrar com Roblox</button>
+      </div>
+      <p class="note" id="login-note" hidden></p>
+    </div>
+
+    <div class="tiles">
+      <a class="tile" href="#hierarquia"><b>Hierarquia</b><span>33 patentes, de Recruta a Fundador.</span></a>
+      <a class="tile" href="#divisoes"><b>Divisões</b><span>CIE, BPE, BFE e BAC.</span></a>
+      <a class="tile" href="#cdp"><b>CDP e treinos</b><span>Espera padrão de 30 minutos entre promoções.</span></a>
+    </div>
+
+    <div class="card">
+      <div class="sample-head">
+        <h2 style="margin:0">Seu perfil</h2>
+        <span class="tag-ex">Exemplo</span>
+      </div>
+      <dl class="kv">
+        <div><dt>Nome de usuário</dt><dd>NomeNoRoblox</dd></div>
+        <div><dt>Patente</dt><dd>[REC] Recruta</dd></div>
+        <div><dt>CDP</dt><dd class="free">Livre</dd></div>
+        <div><dt>Discord</dt><dd>Conta vinculada</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="view" id="v-hierarquia" hidden>
+    <div>
+      <span class="eyebrow">Consulta</span>
+      <h1 class="page-title">Hierarquia</h1>
+      <div class="rule"></div>
+      <p class="lead">Da maior patente para a menor, na mesma ordem do Discord.</p>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Buscar patente ou sigla" autocomplete="off" aria-label="Buscar patente">
+    <div id="groups" style="display:flex;flex-direction:column;gap:26px"></div>
+    <p class="empty" id="none" hidden>Nenhuma patente encontrada.</p>
+  </section>
+
+  <section class="view" id="v-divisoes" hidden>
+    <div>
+      <span class="eyebrow">Consulta</span>
+      <h1 class="page-title">Divisões</h1>
+      <div class="rule"></div>
+      <p class="lead">Unidades especializadas do EB. Cada uma tem seus próprios cargos e sua seleção.</p>
+    </div>
+    <div class="divs">
+      <article class="card div-card">
+        <span class="sig">CIE</span>
+        <h3>Inteligência</h3>
+        <div class="full">Centro de Inteligência do Exército</div>
+        <p>Coleta e análise de informações e contrainteligência para apoiar o comando.</p>
+      </article>
+      <article class="card div-card">
+        <span class="sig">BPE</span>
+        <h3>Polícia do Exército</h3>
+        <div class="full">Batalhão de Polícia do Exército</div>
+        <p>Mantém a ordem e a disciplina dentro do EB e garante que as regras sejam cumpridas.</p>
+      </article>
+      <article class="card div-card">
+        <span class="sig">BFE</span>
+        <h3>Forças Especiais</h3>
+        <div class="full">Batalhão de Forças Especiais</div>
+        <p>Tropa de elite para missões de alta complexidade, com seleção rigorosa.</p>
+      </article>
+      <article class="card div-card">
+        <span class="sig">BAC</span>
+        <h3>Ações de Comandos</h3>
+        <div class="full">Batalhão de Ações de Comandos</div>
+        <p>Operações especiais de assalto e reconhecimento em pequenas equipes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="v-cdp" hidden>
+    <div>
+      <span class="eyebrow">Promoções</span>
+      <h1 class="page-title">CDP e treinos</h1>
+      <div class="rule"></div>
+      <p class="lead">CDP é o tempo de espera entre uma promoção e a próxima. Cada patente tem a sua espera, que começa a contar quando você chega nela.</p>
+    </div>
+
+    <div class="card">
+      <h2>Como funciona</h2>
+      <ul class="rules">
+        <li><span class="k">Promoção por treino</span><span class="v">só depois do CDP acabar</span></li>
+        <li><span class="k">Instrutores</span><span class="v">sobem 1 rank por vez</span></li>
+        <li><span class="k">Espera padrão</span><span class="v">30 min</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Tipos de treino</h2>
+      <p style="margin-bottom:14px">Cada treino promove um intervalo de patentes.</p>
+      <ul class="trains">
+        <li class="train"><b>TPG · Treino de Praças e Graduados</b><span class="path">[REC] Recruta → [CDT] Cadete</span></li>
+        <li class="train"><b>AM · Curso da AM</b><span class="path">[CDT] Cadete → [AAO] Aspirante a Oficial</span></li>
+        <li class="train"><b>TO · Treino de Oficiais</b><span class="path">[AAO] Aspirante a Oficial → [TEN-CEL] Tenente Coronel</span></li>
+        <li class="train"><b>EPC · Curso de Coronel</b><span class="path">[TEN-CEL] Tenente Coronel → [CEL] Coronel</span></li>
+        <li class="train"><b>APG · Promoção dos Generais</b><span class="path">[CEL] Coronel → [GEN-EX] General de Exército</span></li>
+        <li class="train"><b>CPE · Curso dos Elites</b><span class="path">[GEN-EX] General de Exército → [ER] Elite Real</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">EB do Haver é uma comunidade de roleplay no Roblox, sem ligação com o Exército Brasileiro real.</footer>
+</main>
+
+<nav class="tabs" aria-label="Navegação">
+  <div class="tabs-in">
+    <a class="tab" href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2.5 11.5H5V20h5.5v-5.5h3V20H19v-8.5h2.5z"/></svg>Início</a>
+    <a class="tab" href="#hierarquia" data-v="hierarquia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 18 6-6 6 6"/><path d="m6 11 6-6 6 6"/></svg>Hierarquia</a>
+    <a class="tab" href="#divisoes" data-v="divisoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6z"/></svg>Divisões</a>
+    <a class="tab" href="#cdp" data-v="cdp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/></svg>CDP</a>
+  </div>
+</nav>
+
+<script>
+var GROUPS = [
+  { name: "Fundadores", c: "--c-fund", r: [["FND","Fundador"],["2º FD","Segundo Fundador"],["SUB-FD","Sub Fundador"]] },
+  { name: "Administradores", c: "--c-adm", r: [["ADM-G","Administrador-Geral"],["ADM","Administrador"],["MOD","Moderador"],["SUP","Supervisor Administrativo"]] },
+  { name: "Supremacia", c: "--c-mar", r: [["MAR","Marechal"]] },
+  { name: "Governo Geral", c: "--c-gov", r: [["PRES","Presidente"],["V PRES","Vice Presidente"]] },
+  { name: "Alto Comando", c: "--c-alto", r: [["CMT","Comandante"],["SCMT","Subcomandante"]] },
+  { name: "Elites", c: "--c-elite", r: [["ER","Elite Real"],["ES","Elite Secreta"],["EM","Elite Militar"]] },
+  { name: "Generais", c: "--c-gen", r: [["GEN-EX","General de Exército"],["GEN-DV","General de Divisão"],["GEN-BDA","General de Brigada"]] },
+  { name: "Oficiais Superiores", c: "--c-ofi", r: [["CEL","Coronel"],["TEN-CEL","Tenente Coronel"],["MAJ","Major"]] },
+  { name: "Oficiais Intermediários", c: "--c-ofi", r: [["CAP","Capitão"]] },
+  { name: "Oficiais Subalternos", c: "--c-sub", r: [["1º TEN","Primeiro Tenente"],["2º TEN","Segundo Tenente"],["AAO","Aspirante a Oficial"]] },
+  { name: "Praças Especiais", c: "--c-esp", r: [["CDT","Cadete"]] },
+  { name: "Graduados", c: "--c-grad", r: [["ST","Subtenente"],["1º SGT","Primeiro Sargento"],["2º SGT","Segundo Sargento"],["3º SGT","Terceiro Sargento"]] },
+  { name: "Praças", c: "--c-praca", r: [["CB","Cabo"],["SLD","Soldado"],["REC","Recruta"]] }
+];
+
+function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+var groupsEl = document.getElementById("groups");
+GROUPS.forEach(function (g) {
+  var sec = document.createElement("section");
+  sec.className = "group";
+  var h = document.createElement("h2");
+  h.textContent = g.name;
+  var ul = document.createElement("ul");
+  ul.className = "ranks";
+  g.r.forEach(function (p) {
+    var li = document.createElement("li");
+    li.className = "rank";
+    li.style.setProperty("--c", "var(" + g.c + ")");
+    li.dataset.s = norm(p[0] + " " + p[1]);
+    var sig = document.createElement("span");
+    sig.className = "sig";
+    sig.textContent = p[0];
+    var n = document.createElement("span");
+    n.className = "n";
+    n.textContent = p[1];
+    li.appendChild(sig);
+    li.appendChild(n);
+    ul.appendChild(li);
+  });
+  sec.appendChild(h);
+  sec.appendChild(ul);
+  groupsEl.appendChild(sec);
+});
+
+document.getElementById("q").addEventListener("input", function (e) {
+  var t = norm(e.target.value.trim());
+  var any = false;
+  groupsEl.querySelectorAll(".group").forEach(function (sec) {
+    var shown = 0;
+    sec.querySelectorAll(".rank").forEach(function (li) {
+      var ok = !t || li.dataset.s.indexOf(t) !== -1;
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    sec.hidden = shown === 0;
+    if (shown) any = true;
+  });
+  document.getElementById("none").hidden = any;
+});
+
+var VIEWS = ["inicio", "hierarquia", "divisoes", "cdp"];
+function route() {
+  var h = location.hash.slice(1);
+  var v = VIEWS.indexOf(h) !== -1 ? h : "inicio";
+  VIEWS.forEach(function (x) { document.getElementById("v-" + x).hidden = x !== v; });
+  document.querySelectorAll(".tab").forEach(function (a) {
+    if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+document.getElementById("go-login").addEventListener("click", function () {
+  if (location.hash !== "#inicio") { location.hash = "inicio"; }
+  setTimeout(function () { document.getElementById("login").scrollIntoView({ behavior: "smooth", block: "center" }); }, 30);
+});
+document.querySelectorAll("[data-provider]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var n = document.getElementById("login-note");
+    n.hidden = false;
+    n.textContent = "Pré-visualização: aqui entra a conexão real com o " + b.dataset.provider + ". Sem email e sem senha.";
+  });
+});
+</script>
+
+</body></html>
